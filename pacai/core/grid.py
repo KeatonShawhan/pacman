@@ -46,8 +46,8 @@ class Grid:
         return grid
 
     def _cellIndexToPosition(self, index):
-        x = index / self._height
-        y = index % self._height
+        x = index // self._width
+        y = index % self._width
 
         return x, y
 
@@ -58,6 +58,8 @@ class Grid:
         return self._data == other._data
 
     def __getitem__(self, i):
+        if i < 0 or i >= self._width:
+            raise IndexError("Grid index %d out of range [0, %d)." % (i, self._width))
         return self._data[i]
 
     def __hash__(self):
@@ -77,6 +79,9 @@ class Grid:
 
     def __setitem__(self, key, item):
         self._data[key] = item
+
+    def __repr__(self):
+        return "Grid(%d, %d, count=%d)" % (self._width, self._height, self.count())
 
     def __str__(self):
         out = [[str(self._data[x][y])[0] for x in range(self._width)] for y in range(self._height)]

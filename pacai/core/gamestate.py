@@ -125,6 +125,9 @@ class AbstractGameState(abc.ABC):
         return tuple(int(pos) for pos in position)
 
     def getAgentState(self, index):
+        if index < 0 or index >= len(self._agentStates):
+            raise IndexError("Agent index %d is out of range [0, %d)." % (
+                index, len(self._agentStates)))
         return self._agentStates[index]
 
     def getAgentStates(self):

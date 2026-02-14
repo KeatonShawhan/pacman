@@ -19,6 +19,15 @@ class PriorityQueue(object):
         self.heap = []
 
     def push(self, item, priority):
+        # Avoid inserting duplicate items.
+        for (p, existing) in self.heap:
+            if existing == item:
+                if p <= priority:
+                    return
+                self.heap.remove((p, existing))
+                heapq.heapify(self.heap)
+                break
+
         pair = (priority, item)
         heapq.heappush(self.heap, pair)
 
