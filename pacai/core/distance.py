@@ -1,14 +1,16 @@
+from typing import Tuple
+
 from pacai.core.search.position import PositionSearchProblem
 from pacai.student import search
 
-def manhattan(position1, position2):
+def manhattan(position1: Tuple[float, float], position2: Tuple[float, float]) -> float:
     """
     Manhattan distance between two position tuples (x, y).
     """
 
     return abs(position1[0] - position2[0]) + abs(position1[1] - position2[1])
 
-def euclidean(position1, position2):
+def euclidean(position1: Tuple[float, float], position2: Tuple[float, float]) -> float:
     """
     Euclidean distance between two position tuples (x, y).
     """

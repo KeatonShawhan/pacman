@@ -349,7 +349,7 @@ class GhostRules:
 
     @staticmethod
     def canKill(pacmanPosition, ghostPosition):
-        return manhattan(ghostPosition, pacmanPosition) <= COLLISION_TOLERANCE
+        return manhattan(ghostPosition, pacmanPosition) < COLLISION_TOLERANCE
 
 #############################
 # FRAMEWORK TO START A GAME #
@@ -571,9 +571,8 @@ def main(argv):
     if (args['gameToReplay'] is not None):
         logging.info('Replaying recorded game %s.' % args['gameToReplay'])
 
-        recorded = None
         with open(args['gameToReplay'], 'rb') as file:
-            recorded = pickle.load(file)
+            recorded = pickle.loads(file.read())
 
         recorded['display'] = args['display']
         replayGame(**recorded)

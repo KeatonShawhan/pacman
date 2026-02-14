@@ -38,8 +38,13 @@ class DirectionalGhost(GhostAgent):
             bestScore = min(distancesToPacman)
             bestProb = self.prob_attack
 
-        zipActions = zip(legalActions, distancesToPacman)
-        bestActions = [action for action, distance in zipActions if distance == bestScore]
+        bestActions = [action for action, dist in zip(legalActions, distancesToPacman)
+                       if dist == bestScore]
+
+        # Remove suboptimal actions from the legal actions list.
+        for action in legalActions[:]:
+            if action not in bestActions and len(legalActions) > 1:
+                legalActions.remove(action)
 
         # Construct distribution.
         dist = {}

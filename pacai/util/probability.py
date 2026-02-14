@@ -58,7 +58,7 @@ def sample(distribution, values = None):
     if len(distribution) == 0:
         raise ValueError("Distribution to sample must be non-empty.")
 
-    if math.isclose(sum(distribution), 1):
+    if not math.isclose(sum(distribution), 1):
         distribution = normalize(distribution)
 
     if values is None:

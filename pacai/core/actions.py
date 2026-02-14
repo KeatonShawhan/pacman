@@ -1,3 +1,5 @@
+import math
+
 from pacai.core.directions import Directions
 
 class Actions:
@@ -97,3 +99,11 @@ class Actions:
         dx, dy = Actions.directionToVector(action)
         x, y = position
         return (x + dx, y + dy)
+
+    @staticmethod
+    def _computeAngle(dx, dy):
+        """
+        Compute the angle in degrees from a direction vector.
+        """
+
+        return math.degrees(math.atan2(dy, dx))
